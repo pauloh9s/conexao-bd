@@ -1,3 +1,36 @@
+# Proteção Animal
+
+Os notebooks na pasta `python` abrem painéis de cadastro e consulta para as sete tabelas do banco PostgreSQL `protecao_animal`. Cada painel lista os dados reais e permite inserir, editar e excluir registros.
+
+Cada notebook `CRUD-<tabela>.ipynb` contém os campos, as operações CRUD e a montagem do seu próprio painel. O arquivo `python/banco.py` fornece a conexão usada por todos.
+
+## Executar no Windows
+
+Com o PostgreSQL em execução, entre na pasta `python`. Use o ambiente Python 3.13 criado para o projeto.
+
+```powershell
+cd python
+.\.venv\Scripts\Activate.ps1
+panel serve CRUD-animal.ipynb CRUD-usuario.ipynb CRUD-anuncio.ipynb CRUD-denuncia.ipynb CRUD-solicitacao.ipynb CRUD-registro_saude.ipynb CRUD-acompanhamento.ipynb --index CRUD-animal --show
+```
+
+Para recriar o ambiente, execute `py -3.13 -m venv .venv` e `.\.venv\Scripts\python.exe -m pip install -r requirements.txt`. Também é possível abrir um notebook no Jupyter com esse ambiente e executar sua célula.
+
+## Banco de dados
+
+O arquivo local `python/.env` configura a conexão com `localhost:5432`. Em outro ambiente, copie `.env-example` para `.env` e informe a senha do usuário PostgreSQL. O arquivo `.env` é ignorado pelo Git.
+
+Para uma instalação nova com o PostgreSQL local, crie um banco vazio chamado `protecao_animal` e execute `psql -h localhost -p 5432 -U postgres -d protecao_animal -v ON_ERROR_STOP=1 --single-transaction -f protecao_animal.sql` na pasta `python`. O arquivo contém somente a estrutura das tabelas. O Compose também usa esse esquema ao iniciar um volume novo. Use uma porta livre no `.env` se já houver outro PostgreSQL em execução.
+
+## Uso dos painéis
+
+Escolha uma tabela na navegação e use **Novo registro** para cadastrar. Selecione uma linha para editar ou excluir. Os campos com asterisco são obrigatórios. Nas relações com outras tabelas, escolha o registro vinculado na lista do campo. A grade é atualizada após cada alteração gravada.
+
+No painel de usuários, a senha fica fora da listagem. Ao editar, deixe o campo de senha vazio para conservar o valor existente. Senhas inseridas ou alteradas pelo painel são armazenadas com PBKDF2-SHA256 e sal aleatório.
+
+---
+
+
 # CRUD no Jupyter Notebook: passo-a-passo
 
 Repositório: https://github.com/liviaalmada/conexao-bd.git
@@ -86,9 +119,12 @@ criando uma engine com sqlalchemy
 
 ## Executando
 
-```bash
-panel serve CRUD-(nome).ipynb --autoreload --show
+```powershell
+# Na pasta python, com o ambiente .venv ativo.
+panel serve CRUD-anuncio.ipynb --autoreload --show
 ```
+
+Use o nome real do arquivo, sem parênteses. Para navegar entre os sete painéis, execute o comando da seção **Executar no Windows**.
 
 # Personalizando o seu código
 
